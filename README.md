@@ -1,47 +1,15 @@
-# Predicción de Retrasos de Vuelos
+# Predicción de Retrasos de Vuelos – Data Science
 # Descripción del proyecto
 
-Predicción de Retrasos de Vuelos es un proyecto cuyo objetivo es estimar si un vuelo será puntual o sufrirá un retraso antes de su despegue, utilizando datos históricos de vuelos. A partir de información como aerolínea, aeropuerto de origen y destino, fecha y hora de salida y distancia del vuelo, el sistema genera una predicción que permite anticiparse a posibles problemas operativos.
+Este repositorio corresponde al área de Data Science del proyecto Predicción de Retrasos de Vuelos. Su objetivo es analizar datos históricos de vuelos para identificar patrones que influyen en la puntualidad y entrenar un modelo predictivo capaz de estimar si un vuelo será puntual o retrasado antes de su despegue.
 
-Los retrasos aéreos afectan a pasajeros, aerolíneas y aeropuertos, generando insatisfacción, costos adicionales y dificultades logísticas. Este proyecto busca ofrecer una solución predictiva que ayude a mejorar la planificación y la toma de decisiones, desarrollándose como un producto mínimo viable que integra ciencia de datos, Back-End y Front-End.
-
-# Objetivo general
-
-Desarrollar un sistema que reciba información de un vuelo y devuelva si probablemente será puntual o retrasado, junto con la probabilidad asociada a dicha predicción.
-
-# Alcance del proyecto
-
-El proyecto se enfoca en una clasificación binaria de vuelos:
-
-Puntual
-
-Retrasado
-
-Se prioriza un enfoque simple, claro y funcional, adecuado para un MVP académico y demostrativo.
-
-# Arquitectura del sistema
-
-La solución está compuesta por tres áreas principales que trabajan de forma integrada:
-
-Data Science
-
-Back-End
-
-Front-End
-
-Cada área cumple un rol específico dentro del flujo general del sistema.
-
-# Área de Data Science
-# Descripción
-El área de Data Science es responsable del análisis de datos históricos de vuelos y del desarrollo del modelo predictivo. Se utilizan técnicas de exploración y limpieza de datos para garantizar la calidad de la información y se crean variables relevantes que permiten capturar patrones asociados a los retrasos.
-
-Con estos datos se entrena un modelo de clasificación supervisada que aprende a distinguir entre vuelos puntuales y retrasados.
+Los retrasos aéreos generan impactos negativos en pasajeros, aerolíneas y aeropuertos. Mediante el uso de técnicas de ciencia de datos, este proyecto busca anticipar dichos retrasos y apoyar la toma de decisiones operativas.
 
 # Objetivo
 
-Construir un modelo predictivo confiable, ligero y fácil de integrar con el Back-End.
+Desarrollar un modelo de clasificación binaria que prediga si un vuelo será puntual o retrasado, junto con la probabilidad asociada.
 
-# Actividades principales
+# Alcance
 
 Selección y documentación del dataset.
 
@@ -49,11 +17,15 @@ Exploración y limpieza de datos.
 
 Creación de variables relevantes.
 
-Entrenamiento del modelo predictivo.
+Entrenamiento de un modelo predictivo.
 
 Evaluación del desempeño del modelo.
 
-Exportación del modelo entrenado.
+Exportación del modelo entrenado para su uso en el Back-End.
+
+# Flujo de trabajo
+
+Los datos históricos son explorados y limpiados para garantizar su calidad. Posteriormente, se generan variables que representan características temporales y operativas del vuelo. Con esta información se entrena un modelo supervisado que aprende patrones asociados a los retrasos. Finalmente, el modelo es evaluado y exportado.
 
 # Entregables
 
@@ -62,3 +34,7 @@ Notebook con análisis exploratorio y modelado.
 Modelo predictivo serializado.
 
 Documentación del proceso de predicción.
+
+# Tecnologías utilizadas
+
+Python, Pandas, scikit-learn y Jupyter Notebook.
