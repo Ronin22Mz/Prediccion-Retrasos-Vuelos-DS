@@ -38,3 +38,12 @@ Documentación del proceso de predicción.
 # Tecnologías utilizadas
 
 Python, Pandas, scikit-learn y Jupyter Notebook.
+
+# Colaboradores – Área de Data Science
+
+Equipo responsable del análisis, modelado y validación de soluciones predictivas basadas en datos históricos de vuelos, con foco en calidad, interpretabilidad y reproducibilidad.
+
+|<img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">|<img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">|<img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">|<img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">|<img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">|
+| :------------------------------------------------------------------------: | :-: | :-: | :-: | :-: |
+|*[Benjamin Medina](https://github.com/Ronin22Mz)*|*[Miguel Ajhuacho](https://github.com/MigXDev)*|*Antonio Perez*|-|-|
+|*[Linkedin](https://www.linkedin.com/in/harol-progra-hacking/)*|*[Linkedin](https://www.linkedin.com/in/ctrl-z--migue-ajh/)*|*[Linkedin](https://www.linkedin.com/in/antonio-perez-sandoval/)*|*Linkedin*|*Linkedin*|
