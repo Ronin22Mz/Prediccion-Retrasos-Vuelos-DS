@@ -72,9 +72,14 @@ print(classification_report(y_test, y_pred))
 
 # GUARDAR MODELO
 import joblib
-joblib.dump(log_reg, 'X_FlightOnTime/flight_delay_model.pkl')
-joblib.dump(scaler, 'X_FlightOnTime/flight_scaler.pkl')
-# Guardar la lista de columnas feature
-# (para asegurar la data nuevaconcuerda con el formato de entrenamiento)
-joblib.dump(X.columns.tolist(), 'X_FlightOnTime/model_features.pkl')
-print("¡Modelo, Escalador y Features guardados correctamente!")
+# Creamos un diccionario con todos los componentes
+model_data = {
+    'model': log_reg,
+    'scaler': scaler,
+    'features': X.columns.tolist()
+}
+
+# Guardamos el diccionario completo en un solo archivo
+joblib.dump(model_data, 'X_FlightOnTime/modelo_reg_log_ANTONIO.pkl')
+
+print("¡Todo se ha guardado en 'modelo_reg_log_ANTONIO.pkl'!")
