@@ -1,3 +1,5 @@
 *.csv filter=lfs diff=lfs merge=lfs -text
 DataSet/*.csv filter=lfs diff=lfs merge=lfs -text
 Modelos/undersampling_data/*.csv filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text
+*.ipynb filter=lfs diff=lfs merge=lfs -text
