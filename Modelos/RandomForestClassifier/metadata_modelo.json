@@ -1,0 +1,1 @@
+{"columnas_ordenadas": ["AIRLINE_CODE", "ORIGIN", "DEST", "MONTH", "DAY_OF_WEEK", "CRS_DEP_HOUR", "CRS_ARR_HOUR", "DISTANCE", "CRS_ELAPSED_TIME"], "vars_categoricas": ["AIRLINE_CODE", "ORIGIN", "DEST"], "vars_numericas": ["MONTH", "DAY_OF_WEEK", "CRS_DEP_HOUR", "CRS_ARR_HOUR", "DISTANCE", "CRS_ELAPSED_TIME"]}
