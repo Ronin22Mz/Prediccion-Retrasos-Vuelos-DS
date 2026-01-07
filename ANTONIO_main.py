@@ -1,8 +1,6 @@
 import pandas as pd
-import numpy as np
 import warnings
 from sklearn.model_selection import train_test_split
-from feature_engine.selection import DropConstantFeatures
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.preprocessing import StandardScaler
@@ -44,12 +42,12 @@ for col in time_cols:
         df_balanced[col] = df_balanced[col].apply(time_to_total_minutes)
 
 # 5. SELECCIÓN DE FEATURE & ENCODING
-cols_to_drop = ['ARR_DELAY', 'DEP_DELAY', 'YEAR', 'MONTH', 'DAY', 'DEP_TIME','ARR_TIME', 'WHEELS_OFF', 'WHEELS_ON']
+cols_to_drop = ['ARR_DELAY', 'DEP_DELAY', 'YEAR', 'DEP_TIME','ARR_TIME', 'WHEELS_OFF', 'WHEELS_ON']
 X = df_balanced.drop(columns=cols_to_drop + ['DELAYED'])
 y = df_balanced['DELAYED']
 
 # ONE-HOT ENCODING
-X = pd.get_dummies(X, columns=['AIRLINE_CODE', 'ORIGIN', 'DEST'], drop_first=True)
+X = pd.get_dummies(X, columns=['AIRLINE_CODE', 'ORIGIN', 'DEST', 'MONTH', 'DAY'], drop_first=True)
 
 # 6. TRAIN/TEST SPLIT & SCALING
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -80,6 +78,7 @@ model_data = {
 }
 
 # Guardamos el diccionario completo en un solo archivo
-joblib.dump(model_data, 'X_FlightOnTime/modelo_reg_log_ANTONIO.pkl')
+joblib.dump(model_data, 'Modelo_LR')
 
-print("¡Todo se ha guardado en 'modelo_reg_log_ANTONIO.pkl'!")
+print("¡Todo se ha guardado en 'Modelo_LR'!")
+
