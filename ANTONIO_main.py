@@ -10,7 +10,7 @@ warnings.filterwarnings('ignore')
 pd.set_option('display.max_columns', None)
 
 try:
-    df = pd.read_csv('X_FlightOnTime/vuelos_etl_limpio.csv')
+    df = pd.read_csv('vuelos_etl_limpio.csv')
     print("Dataset loaded successfully!")
 except FileNotFoundError:
     print("Error: Ensure 'vuelos_etl_limpio.csv' is in the same folder as this script.")
@@ -81,4 +81,5 @@ model_data = {
 joblib.dump(model_data, 'Modelo_LR')
 
 print("¡Todo se ha guardado en 'Modelo_LR'!")
+
 
