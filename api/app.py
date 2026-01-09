@@ -54,9 +54,11 @@ def home():
 @app.post("/predict")
 def predict(vuelo: DatosVuelo):
     try:
+        # Extraer hora de strings "HH:MM"
         dep_hour = int(vuelo.CRS_DEP_TIME.split(":")[0])
         arr_hour = int(vuelo.CRS_ARR_TIME.split(":")[0])
 
+        # Preparar diccionario con columnas exactas del modelo
         data = {
             "AIRLINE_CODE": vuelo.AIRLINE_CODE,
             "ORIGIN": vuelo.ORIGIN,
@@ -71,9 +73,11 @@ def predict(vuelo: DatosVuelo):
 
         df = pd.DataFrame([data])
 
+        # Transformar variables categóricas con encoder
         cat_vars = ["AIRLINE_CODE", "ORIGIN", "DEST"]
         df[cat_vars] = encoder.transform(df[cat_vars].astype(str))
 
+        # Reordenar columnas según entrenamiento
         columnas = [
             "AIRLINE_CODE",
             "ORIGIN",
@@ -87,11 +91,14 @@ def predict(vuelo: DatosVuelo):
         ]
         df = df[columnas]
 
+        # Predicción
         prob = modelo.predict_proba(df)[:, 1][0]
+        prediction = int(prob >= 0.4)  # 0 = A tiempo, 1 = Retrasado
 
+        # Retornar salida cruda para el backend
         return {
-            "estado": "Retrasado" if prob >= 0.4 else "A tiempo",
-            "probabilidad": round(prob, 4)
+            "prediction": prediction,
+            "probability": round(prob, 4)
         }
 
     except Exception as e:
