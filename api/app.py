@@ -93,7 +93,7 @@ def predict(vuelo: DatosVuelo):
 
         # Predicción
         prob = modelo.predict_proba(df)[:, 1][0]
-        prediction = int(prob >= 0.4)  # 0 = A tiempo, 1 = Retrasado
+        prediction = int(prob >= 0.5)  # 0 = A tiempo, 1 = Retrasado
 
         # Retornar salida cruda para el backend
         return {
