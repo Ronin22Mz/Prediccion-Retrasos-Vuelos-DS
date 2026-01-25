@@ -513,19 +513,19 @@ curl -X POST "http://localhost:8000/predict" \
 <table>
     <tr>
       <td align="center">
-      <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
+      <img src="https://github.com/user-attachments/assets/43d09c86-ee04-48ee-89c5-e0956e90e556" width="125">
       </td>  
       <td align="center">
       <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
       </td> 
       <td align="center">
-      <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
+      <img width="125" alt="Nicole Broca" src="https://github.com/user-attachments/assets/84f572e0-6aaa-4125-9872-b04ea7dbbfd7" />
       </td> 
       <td align="center">
-      <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
+      <img width="125" alt="Joel" src="https://github.com/user-attachments/assets/92365d21-0004-4e6f-a7f2-86c3c188f01e" />
       </td> 
       <td align="center">
-      <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
+      <img src="https://github.com/user-attachments/assets/829928eb-8e0d-45f8-b1fa-f5ca407c4b18" width="125"/>
       </td>
     </tr>
     <tr>
@@ -536,7 +536,7 @@ curl -X POST "http://localhost:8000/predict" \
       <strong><a href="https://github.com/MigXDev">Miguel Ángel Ajhuacho</a></strong>
       </td> 
       <td align="center">
-      <strong><a href="https://github.com/NicoleBroca">Nicole Margel Broca Hernández</a></strong>
+      <strong><a href="https://github.com/NicoleBroca">Nicole Broca Hernández</a></strong>
       </td> 
       <td align="center">
       <strong><a href="https://github.com/Just-Joelz">Joel Hernández</a></strong>
