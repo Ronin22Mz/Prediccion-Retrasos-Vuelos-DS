@@ -32,7 +32,6 @@ El proyecto **FlightOnTime** aborda un desafío crítico en la industria aeroná
 Sistema predictivo de **Machine Learning** que estima la probabilidad de retraso >15 minutos en la salida de vuelos, utilizando exclusivamente información disponible al momento de la reserva o despacho.
 
 **Características clave**:
-- **Origen de datos**: [Kaggle - Flight Delay and Cancellation Dataset (2019-2023)](https://www.kaggle.com/datasets/patrickzel/flight-delay-and-cancellation-dataset-2019-2023/data)
 - **Dataset procesado**: 3 millones de registros de vuelos comerciales de EE.UU. (2019-2023)
 - **Modelo productivo**: Random Forest Classifier con 61% de accuracy balanceada
 - **API REST**: Servicio de inferencia con FastAPI para integración externa
@@ -45,8 +44,6 @@ Sistema predictivo de **Machine Learning** que estima la probabilidad de retraso
 
 ### 🚀 Contexto del Hackathon
 Este proyecto fue desarrollado durante el **Hackathon Oracle ONE | Alura** en colaboración con **No Country**, como parte del programa **Oracle Next Education**. El objetivo era crear un MVP funcional que demuestre el ciclo completo de un proyecto de Data Science profesional: desde la ingeniería de datos hasta el despliegue de una API funcional.
-
-**Fecha de entrega**: 26 de enero de 2026
 
 ## 2. Estructura del Repositorio
 
@@ -108,7 +105,6 @@ Prediccion-Retrasos-Vuelos-DS/
 </br>
 
 > **Nota sobre ETL_Borradores**: Contiene propuestas individuales de cada miembro del equipo, documentando el proceso evolutivo de diseño del pipeline ETL antes de la seleccion final.
-
 
 ## 3. Metodología y Flujo de Trabajo
 
@@ -218,7 +214,7 @@ source .venv/bin/activate # Activacion del entorno
 ```bash
 pip install -r requirements.txt
 ```
-### Dependencias Críticas
+#### Dependencias Críticas
 ```txt
 pandas==2.2.2
 numpy==2.0.2
@@ -240,18 +236,23 @@ Esta opción evita problemas de memoria y configuración local.
 
 #### 1. Abrir notebooks desde GitHub en Colab
 
-* **ETL:** [ETL_Harol.ipynb](ETL/ETL_Final/ETL_Harol.ipynb) --> Click en [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/ETL/ETL_Final/ETL_Harol.ipynb) del archivo
+* [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/ETL/ETL_Final/ETL_Harol.ipynb) **ETL:** [ETL_Harol.ipynb](ETL/ETL_Final/ETL_Harol.ipynb)
 
-* **EDA:** [FlightOnTime_I_EDA.ipynb](EDA/FlightOnTime_I_EDA.ipynb) --> Click en [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/EDA/FlightOnTime_I_EDA.ipynb) del archivo
+* [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/EDA/FlightOnTime_I_EDA.ipynb) **EDA:** [FlightOnTime_I_EDA.ipynb](EDA/FlightOnTime_I_EDA.ipynb)
 
+* [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/Modelos/RandomForestClassifier/RandomForestClassifier_Final/Modelo_RandomForest_FlightOnTime_v2.ipynb) **Modelado:** [Modelo_RandomForest_FlightOnTime.ipynb](Modelos/RandomForestClassifier/RandomForestClassifier_Final/Modelo_RandomForest_FlightOnTime_v2.ipynb)
 
-* **Modelado:** [Modelo_RandomForest_FlightOnTime.ipynb](Modelos/RandomForestClassifier/RandomForestClassifier_Final/Modelo_RandomForest_FlightOnTime_v2.ipynb) --> Click en [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://github.com/Ronin22Mz/Prediccion-Retrasos-Vuelos-DS/blob/main/Modelos/RandomForestClassifier/RandomForestClassifier_Final/Modelo_RandomForest_FlightOnTime_v2.ipynb) del archivo
+> 📝 **Alternativa manual**  
+> Si el botón ![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg) no está disponible:
+> 1. Descarga el archivo `.ipynb` desde GitHub  
+> 2. Abre Google Colab  
+> 3. Selecciona **File → Upload notebook** y carga el archivo descargado
 
 #### 2. Dataset
 El dataset original **no se descarga automáticamente** para evitar problemas de tamaño.
 Opciones disponibles:
 
-* 📌 **Dataset original completo**: descargar desde Kaggle (ver sección *Recursos*)
+* 📌 **Dataset original completo**: disponible en la sección [Documentación Técnica](#7-documentación-técnica)
 * 📌 **Dataset ya procesado**: disponible directamente en este repositorio
 
 #### 3. Cargar dataset desde GitHub (recomendado para Colab)
@@ -389,7 +390,7 @@ Documentación interactiva (Swagger):
 http://localhost:8000/docs
 ```
 
-#### Endpoint principal — `/predict`
+#### Endpoint principal - `/predict`
 **Método:** `POST`
 **Descripción:** Devuelve la predicción de retraso y su probabilidad asociada, a partir de información conocida **antes del despegue**.
 
@@ -456,17 +457,13 @@ curl -X POST "http://localhost:8000/predict" \
 **Decisión**: Random Forest seleccionado como modelo productivo por mejor balance precision-recall y capacidad de capturar relaciones no lineales.
 
 ### 🎯 Métricas de Negocio
-```
-┌─────────────────────────────┬──────────┬─────────────────────────────────┐
-│ Métrica                     │ Valor    │ Interpretación                  │
-├─────────────────────────────┼──────────┼─────────────────────────────────┤
-│ Tasa de Puntualidad         │ 80.2%    │ 8 de cada 10 vuelos a tiempo    │
-│ Tasa de Retrasos            │ 17.2%    │ ~517,000 vuelos retrasados      │
-│ Tasa de Cancelación         │ 2.6%     │ ~78,000 vuelos cancelados       │
-│ Retraso Promedio            │ 69 min   │ Impacto significativo p/usuario │
-│ Desbalance de Clases        │ 4.7:1    │ Requirió técnicas de balanceo   │
-└─────────────────────────────┴──────────┴─────────────────────────────────┘
-```
+| Métrica                     | Valor    | Interpretación                  |
+|:----------------------------|---------:|:--------------------------------|
+| Tasa de Puntualidad         | 80.2%    | 8 de cada 10 vuelos a tiempo    |
+| Tasa de Retrasos            | 17.2%    | ~517,000 vuelos retrasados      |
+| Tasa de Cancelación         | 2.6%     | ~78,000 vuelos cancelados       |
+| Retraso Promedio            | 69 min   | Impacto significativo p/usuario |
+| Desbalance de Clases        | 4.7:1    | Requirió técnicas de balanceo   |
 
 ### 🔍 Insights Operacionales Críticos
 
@@ -487,13 +484,12 @@ curl -X POST "http://localhost:8000/predict" \
 
 | Documento | Descripción | Ubicación |
 |-----------|-------------|-----------|
-| **Entregable_Data.pdf** | Documentación técnica completa (60 páginas) | [Ver PDF](#) |
+| **Entregable_Data.pdf** | Documentación técnica completa (60 páginas) | [Ver PDF](https://github.com/user-attachments/files/24847419/Entregable.Data.1.pdf) |
 | **README.md** | Guía rápida de inicio (este archivo) | Raíz del repositorio |
 | **Notebooks comentados** | Código fuente con explicaciones inline | Carpetas `ETL/`, `EDA/`, `Modelos/` |
 
 ### 🔗 Enlaces Externos
-
-- **Dataset original**: [Kaggle - Flight Delay Dataset](https://www.kaggle.com/datasets/patrickzel/flight-delay-and-cancellation-dataset-2019-2023/data)
+- **Dataset original**: [Kaggle - Flight Delay and Cancellation Dataset (2019-2023)](https://www.kaggle.com/datasets/patrickzel/flight-delay-and-cancellation-dataset-2019-2023/data)
 - **Documentación scikit-learn**: [RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html)
 - **FastAPI Docs**: [Documentación oficial](https://fastapi.tiangolo.com/)
 
@@ -519,7 +515,7 @@ curl -X POST "http://localhost:8000/predict" \
       <img src="https://avatars.githubusercontent.com/u/196855177?s=96&v=4" width="125">
       </td> 
       <td align="center">
-      <img width="125" alt="Nicole Broca" src="https://github.com/user-attachments/assets/84f572e0-6aaa-4125-9872-b04ea7dbbfd7" />
+      <img width="125" alt="Nicole Broca" src="https://github.com/user-attachments/assets/7f0e4dd7-9550-4cd6-99a2-40620d8b4113" />    
       </td> 
       <td align="center">
       <img width="125" alt="Joel" src="https://github.com/user-attachments/assets/92365d21-0004-4e6f-a7f2-86c3c188f01e" />
@@ -596,12 +592,15 @@ Este proyecto fue posible gracias al apoyo y los recursos brindados por las sigu
 * **Mentores**
   Por las devoluciones técnicas y la guía estratégica a lo largo del proceso.
 
+### 📅 Contexto del Proyecto
+**Hackathon Oracle ONE | Alura 2025** - Fecha de entrega: 26 de enero de 2026
+
 ## 🏆 Logros y Resultados del Equipo
 Durante el desarrollo de **FlightOnTime**, el equipo alcanzó los siguientes hitos:
 1. **Procesamiento a escala**
    Manejo eficiente de más de **3 millones de registros** con recursos computacionales limitados.
 2. **Balanceo efectivo de clases**
-   Corrección del desbalance **4.7:1** mediante técnicas de undersampling sin introducir sobreajuste.
+   Corrección del desbalance mediante técnicas de undersampling sin introducir sobreajuste.
 3. **Pipeline end-to-end funcional**
    Integración completa desde **ETL --> EDA --> Modelado --> API de inferencia**.
 4. **Documentación profesional**
@@ -610,8 +609,20 @@ Durante el desarrollo de **FlightOnTime**, el equipo alcanzó los siguientes hit
    Coordinación exitosa de **5 integrantes**, con roles definidos y entregables integrados.
 
 ## 📚 Recursos Adicionales
-* 📄 **Documentación técnica completa**: [Entregable_Data.pdf](https://github.com/user-attachments/files/24847419/Entregable.Data.1.pdf)
+* 📄 **Documentación técnica completa**: Disponible en la sección [Documentación Técnica](#7-documentación-técnica)
 * 📊 **Presentación del proyecto**: [FlightOnTime_Presentation.pptx](#)
 * 🎥 **Video demostrativo**: YouTube - *Demo FlightOnTime* (pendiente)
-* 🗂 **Dataset original**:
-  [Kaggle – Flight Delay and Cancellation Dataset (2019–2023)](https://www.kaggle.com/datasets/patrickzel/flight-delay-and-cancellation-dataset-2019-2023)
+
+## 💬 Contacto y Soporte
+
+Para consultas sobre el proyecto, por favor contacta a cualquier miembro del equipo a través de sus perfiles de LinkedIn listados en la [Sección 8](#8-equipo-de-desarrollo-data-science).
+
+
+<div align="center">
+  
+### ⭐ Si este proyecto te resultó útil, considera darle una estrella en GitHub
+
+**Desarrollado con** ❤️ **por el Equipo H12-25-L-Equipo 38**
+
+</div>
+
