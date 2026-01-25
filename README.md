@@ -525,7 +525,7 @@ curl -X POST "http://localhost:8000/predict" \
       <img width="125" alt="Joel" src="https://github.com/user-attachments/assets/92365d21-0004-4e6f-a7f2-86c3c188f01e" />
       </td> 
       <td align="center">
-      <img src="https://github.com/user-attachments/assets/829928eb-8e0d-45f8-b1fa-f5ca407c4b18" width="125"/>
+      <img src="https://github.com/user-attachments/assets/678cbb7f-46a1-4e2d-8f02-dbfeb6bfa76e" width="125"/>
       </td>
     </tr>
     <tr>
@@ -610,7 +610,7 @@ Durante el desarrollo de **FlightOnTime**, el equipo alcanzó los siguientes hit
    Coordinación exitosa de **5 integrantes**, con roles definidos y entregables integrados.
 
 ## 📚 Recursos Adicionales
-* 📄 **Documentación técnica completa**: [Entregable_Data.pdf](#)
+* 📄 **Documentación técnica completa**: [Entregable_Data.pdf](https://github.com/user-attachments/files/24847419/Entregable.Data.1.pdf)
 * 📊 **Presentación del proyecto**: [FlightOnTime_Presentation.pptx](#)
 * 🎥 **Video demostrativo**: YouTube - *Demo FlightOnTime* (pendiente)
 * 🗂 **Dataset original**:
